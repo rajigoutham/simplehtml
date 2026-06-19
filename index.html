@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AuraGate | Secure Portal</title>
+  <meta name="description" content="A secure authentication gate featuring real-time local and server password validation, SQLite database storage, and a beautiful premium design.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Dynamic Decorative Background Elements -->
+  <div class="bg-mesh blob-1"></div>
+  <div class="bg-mesh blob-2"></div>
+  <div class="bg-mesh blob-3"></div>
+
+  <main class="portal-container">
+    <div class="portal-card" id="portalCard">
+      <!-- Header -->
+      <header class="portal-header">
+        <div class="logo">
+          <span class="logo-accent">Aura</span>Gate
+        </div>
+        <p class="subtitle">Secure authentication node</p>
+      </header>
+
+      <!-- Main Login Form -->
+      <form class="login-form" id="loginForm" novalidate>
+        <!-- Username input group -->
+        <div class="input-group">
+          <input type="text" id="username" required placeholder=" " autocomplete="off">
+          <label for="username">Username</label>
+          <span class="focus-border"></span>
+          <div class="validation-msg" id="usernameValidationMsg"></div>
+        </div>
+
+        <!-- Password input group -->
+        <div class="input-group">
+          <input type="password" id="password" required placeholder=" ">
+          <label for="password">Password</label>
+          <button type="button" class="password-toggle" id="passwordToggleBtn" aria-label="Toggle Password Visibility" tabindex="-1">
+            <svg class="eye-icon eye-off" viewBox="0 0 24 24" width="20" height="20">
+              <path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z" fill="currentColor"/>
+            </svg>
+          </button>
+          <span class="focus-border"></span>
+          <div class="validation-msg" id="passwordValidationMsg"></div>
+        </div>
+
+        <!-- Submit Button -->
+        <button type="submit" class="submit-btn" id="loginBtn">
+          <span class="btn-text">Authenticate</span>
+          <div class="spinner hidden" id="loginSpinner"></div>
+        </button>
+      </form>
+
+      <!-- Alerts Section -->
+      <div class="alerts-container">
+        <!-- Error Alert -->
+        <div class="alert alert-error hidden" id="errorMessage" role="alert">
+          <svg class="alert-icon" viewBox="0 0 24 24" width="20" height="20">
+            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h-2v-2h6v4zm0-6h-2V7h2v4z" fill="currentColor"/>
+          </svg>
+          <span class="alert-text">Wrong password. Try again.</span>
+        </div>
+
+        <!-- Success Alert -->
+        <div class="alert alert-success hidden" id="successMessage" role="alert">
+          <svg class="alert-icon" viewBox="0 0 24 24" width="20" height="20">
+            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z" fill="currentColor"/>
+          </svg>
+          <span class="alert-text">Login Successful</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Database Monitor Collapsible Drawer -->
+    <section class="db-monitor" id="dbMonitor">
+      <header class="db-monitor-header" id="dbMonitorHeader">
+        <div class="db-title">
+          <svg class="db-icon" viewBox="0 0 24 24" width="18" height="18">
+            <path d="M12 2C7.58 2 4 3.79 4 6v12c0 2.21 3.58 4 8 4s8-1.79 8-4V6c0-2.21-3.58-4-8-4zm0 2c3.87 0 6 1.43 6 2s-2.13 2-6 2-6-1.43-6-2 2.13-2 6-2zm6 8c0 .57-2.13 2-6 2s-6-1.43-6-2V8.34c1.55.97 3.86 1.66 6 1.66s4.45-.69 6-1.66V12zm0 4c0 .57-2.13 2-6 2s-6-1.43-6-2v-3.66c1.55.97 3.86 1.66 6 1.66s4.45-.69 6-1.66V16z" fill="currentColor"/>
+          </svg>
+          <span>Database Monitor (SQLite: `users` table)</span>
+        </div>
+        <div class="db-actions">
+          <button class="icon-btn-small" id="refreshDbBtn" title="Refresh database logs" aria-label="Refresh database logs">
+            <svg class="refresh-icon" viewBox="0 0 24 24" width="16" height="16">
+              <path d="M17.65 6.35C16.2 4.9 14.21 4 12 4c-4.42 0-7.99 3.58-7.99 8s3.57 8 7.99 8c3.73 0 6.84-2.55 7.73-6h-2.08c-.82 2.33-3.04 4-5.65 4-3.31 0-6-2.69-6-6s2.69-6 6-6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z" fill="currentColor"/>
+            </svg>
+          </button>
+          <svg class="chevron-icon" viewBox="0 0 24 24" width="16" height="16">
+            <path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z" fill="currentColor"/>
+          </svg>
+        </div>
+      </header>
+      
+      <div class="db-monitor-body collapsed" id="dbMonitorBody">
+        <div class="table-container">
+          <table class="db-table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Username</th>
+                <th>Password</th>
+                <th>Created At</th>
+              </tr>
+            </thead>
+            <tbody id="dbTableBody">
+              <tr>
+                <td colspan="4" class="no-records">No users stored yet. Enter valid credentials to register.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

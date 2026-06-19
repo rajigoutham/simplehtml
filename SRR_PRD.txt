@@ -1,0 +1,83 @@
+Product Requirements Document
+Simple Calculator Application
+1. Product Overview
+The Simple Calculator Application is a basic software tool designed to perform common arithmetic operations such as addition, subtraction, multiplication, and division. The application should be easy to use, fast, accurate, and suitable for students, office users, and general users.
+2. Objective
+The main objective of this project is to develop a simple calculator that allows users to perform basic mathematical calculations quickly and accurately through a clean and user-friendly interface.
+3. Target Users
+The target users of this calculator application are:
+* Students
+* Teachers
+* Office employees
+* General computer or mobile users
+* Anyone who needs quick arithmetic calculations
+4. Key Features
+4.1 Basic Arithmetic Operations
+The calculator should support the following operations:
+* Addition
+* Subtraction
+* Multiplication
+* Division
+4.2 Number Input
+The user should be able to enter numbers using buttons or keyboard input.
+4.3 Clear Function
+The calculator should provide a clear button to reset the current calculation.
+4.4 Delete/Backspace Function
+The calculator should allow the user to delete the last entered digit or operator.
+4.5 Decimal Support
+The calculator should support decimal number calculations.
+4.6 Result Display
+The calculator should display the entered expression and the final result clearly.
+4.7 Error Handling
+The calculator should handle invalid operations, such as division by zero, and display a proper error message.
+5. Functional Requirements
+Requirement IDRequirement DescriptionFR1The system shall allow users to input numbers.FR2The system shall allow users to perform addition.FR3The system shall allow users to perform subtraction.FR4The system shall allow users to perform multiplication.FR5The system shall allow users to perform division.FR6The system shall display the result after pressing the equals button.FR7The system shall allow users to clear the current input.FR8The system shall show an error message for invalid operations.6. Non-Functional Requirements
+Requirement IDRequirement DescriptionNFR1The application should be simple and easy to use.NFR2The application should provide accurate results.NFR3The application should respond quickly to user input.NFR4The interface should be clean and readable.NFR5The application should work without crashing during normal usage.7. User Interface Requirements
+The calculator interface should include:
+* Display screen for input and result
+* Number buttons from 0 to 9
+* Arithmetic operator buttons: +, ?, ×, ÷
+* Equals button
+* Clear button
+* Delete button
+* Decimal point button
+8. User Flow
+1. User opens the calculator.
+2. User enters the first number.
+3. User selects an arithmetic operator.
+4. User enters the second number.
+5. User clicks the equals button.
+6. The calculator displays the result.
+7. User may clear the screen and start a new calculation.
+9. Example Use Case
+Use Case: Addition of Two Numbers
+User Input:
+25 + 15
+System Process:
+The calculator adds 25 and 15.
+Output:
+40
+10. Error Handling
+The calculator should display suitable messages for errors.
+Examples:
+* Division by zero: “Error: Cannot divide by zero”
+* Invalid expression: “Invalid input”
+* Empty input: “Please enter a number”
+11. Success Criteria
+The calculator will be considered successful if:
+* It performs all basic arithmetic operations correctly.
+* It displays results clearly.
+* It handles errors properly.
+* It has a simple and user-friendly interface.
+* Users can complete calculations without confusion.
+12. Future Enhancements
+In future versions, the calculator may include:
+* Scientific calculator functions
+* History of previous calculations
+* Percentage calculation
+* Dark mode
+* Memory functions
+* Mobile application support
+13. Conclusion
+The Simple Calculator Application is a basic but useful tool for performing everyday arithmetic operations. It focuses on simplicity, accuracy, and ease of use, making it suitable for students and general users.
+
